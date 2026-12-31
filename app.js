@@ -23,6 +23,7 @@ const canvas = document.getElementById("spectrumCanvas");
 const ctx = canvas.getContext("2d");
 
 const SOUND_MAP = {
+  // Emergency & Danger (Red - siren)
   "Siren": { icon: "🚨", label: "Siren", type: "siren", vib: [400, 100, 400, 100, 400] },
   "Emergency vehicle": { icon: "🚑", label: "Emergency Vehicle", type: "siren", vib: [400, 100, 400] },
   "Police car (siren)": { icon: "🚓", label: "Police Siren", type: "siren", vib: [400, 100, 400] },
@@ -34,8 +35,12 @@ const SOUND_MAP = {
   "Alarm clock": { icon: "⏰", label: "Alarm Clock", type: "siren", vib: [300, 100, 300] },
   "Car alarm": { icon: "🚗", label: "Car Alarm", type: "siren", vib: [350, 100, 350] },
   "Screaming": { icon: "😱", label: "Scream / Shout", type: "siren", vib: [400, 100, 400] },
+
+  // Home & Door Alerts (Blue - bell)
   "Doorbell": { icon: "🔔", label: "Doorbell", type: "bell", vib: [200, 100, 200] },
   "Ding-dong": { icon: "🔔", label: "Doorbell", type: "bell", vib: [200, 100, 200] },
+  "Bell": { icon: "🔔", label: "Doorbell / Bell", type: "bell", vib: [200, 100, 200] },
+  "Chime": { icon: "🔔", label: "Doorbell / Chime", type: "bell", vib: [200, 100, 200] },
   "Knock": { icon: "🚪", label: "Door Knock", type: "bell", vib: [150, 80, 150, 80, 150] },
   "Door": { icon: "🚪", label: "Door Moving", type: "bell", vib: [150, 80, 150] },
   "Telephone bell ringing": { icon: "☎️", label: "Phone Ringing", type: "bell", vib: [250, 100, 250] },
@@ -43,6 +48,8 @@ const SOUND_MAP = {
   "Vehicle horn, car horn, honking": { icon: "📣", label: "Car Horn", type: "bell", vib: [300, 80, 300] },
   "Air horn, truck horn": { icon: "🚛", label: "Truck Horn", type: "bell", vib: [400, 80, 400] },
   "Train horn": { icon: "🚆", label: "Train Horn", type: "bell", vib: [450, 100, 450] },
+
+  // Kitchen, People & High-Pitch (Orange - whistle)
   "Whistle": { icon: "😙", label: "Whistle", type: "whistle", vib: [200, 80, 200] },
   "Steam whistle": { icon: "🍲", label: "Cooker / Steam Whistle", type: "whistle", vib: [250, 80, 250] },
   "Beep, bleep": { icon: "⚠️", label: "Beep Alert", type: "whistle", vib: [150, 80, 150] },
@@ -51,7 +58,8 @@ const SOUND_MAP = {
   "Crying, sobbing": { icon: "😢", label: "Crying", type: "whistle", vib: [250, 100, 250] },
   "Water": { icon: "💧", label: "Running Water", type: "whistle", vib: [150, 100] },
   "Applause": { icon: "👏", label: "Clapping / Applause", type: "whistle", vib: [100, 60, 100] },
-  "Glass": { icon: "🪟", label: "Glass Breaking!", type: "impact", vib: [400, 80, 400] },
+
+  // Impacts, Animals & Hazards (Purple - impact)
   "Shatter": { icon: "💥", label: "Shatter / Break!", type: "impact", vib: [400, 80, 400] },
   "Crash": { icon: "💥", label: "Loud Crash!", type: "impact", vib: [500, 100, 500] },
   "Bang": { icon: "💥", label: "Loud Bang!", type: "impact", vib: [350, 100, 350] },
@@ -78,8 +86,8 @@ async function loadModel() {
       modelAssetPath:
         "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite"
     },
-    maxResults: 3,
-    scoreThreshold: 0.35
+    maxResults: 5,
+    scoreThreshold: 0.45
   });
 }
 
@@ -137,14 +145,17 @@ function handleClassification(results) {
   const categories = results[0].classifications[0]?.categories || [];
   if (!categories.length) return;
 
-  const top = categories[0];
-  const confidencePct = Math.round(top.score * 100);
+  // Check top 5 predictions against SOUND_MAP
+  const matchedItem = categories.find((cat) => SOUND_MAP[cat.categoryName]);
+  if (!matchedItem) return;
+
+  const matched = SOUND_MAP[matchedItem.categoryName];
+  const confidencePct = Math.round(matchedItem.score * 100);
   volumeFill.style.width = `${confidencePct}%`;
   dbValue.textContent = `${confidencePct}%`;
 
-  const matched = SOUND_MAP[top.categoryName];
   const now = Date.now();
-  if (matched && now - lastAlertTime > 1200) {
+  if (now - lastAlertTime > 1200) {
     triggerAlert(matched.type, matched.icon, matched.label, `Detected (${confidencePct}% match)`, matched.vib);
     lastAlertTime = now;
   }
