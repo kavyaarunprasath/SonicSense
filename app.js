@@ -87,7 +87,7 @@ async function loadModel() {
         "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite"
     },
     maxResults: 5,
-    scoreThreshold: 0.45
+    scoreThreshold: 0.40
   });
 }
 
@@ -102,7 +102,8 @@ async function startSonicSense() {
     const source = audioContext.createMediaStreamSource(mediaStream);
     source.connect(analyser);
 
-    scriptProcessor = audioContext.createScriptProcessor(16384, 1, 1);
+    // Faster buffer size (4096 instead of 16384 -> ~4x faster response)
+    scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
     source.connect(scriptProcessor);
     scriptProcessor.connect(audioContext.destination);
 
@@ -145,7 +146,6 @@ function handleClassification(results) {
   const categories = results[0].classifications[0]?.categories || [];
   if (!categories.length) return;
 
-  // Check top 5 predictions against SOUND_MAP
   const matchedItem = categories.find((cat) => SOUND_MAP[cat.categoryName]);
   if (!matchedItem) return;
 
@@ -155,7 +155,8 @@ function handleClassification(results) {
   dbValue.textContent = `${confidencePct}%`;
 
   const now = Date.now();
-  if (now - lastAlertTime > 1200) {
+  // Faster cooldown (400ms instead of 1200ms)
+  if (now - lastAlertTime > 400) {
     triggerAlert(matched.type, matched.icon, matched.label, `Detected (${confidencePct}% match)`, matched.vib);
     lastAlertTime = now;
   }
