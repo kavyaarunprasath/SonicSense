@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SonicSense — Real-Time Sound Alerts</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="brand">
+        <span class="logo">🎧</span>
+        <div>
+          <h1>SonicSense</h1>
+          <p class="subtitle">Visual & Haptic Sound Classifier (30+ Sounds)</p>
+        </div>
+      </div>
+      <div id="statusBadge" class="status-badge off">OFF</div>
+    </header>
+
+    <main>
+      <section id="alertCard" class="alert-card idle">
+        <div id="alertIcon" class="alert-icon">🎤</div>
+        <h2 id="alertTitle">Ready to Listen</h2>
+        <p id="alertDesc">Tap "Start Listening" and allow microphone access.</p>
+        <div class="meter-row">
+          <span>Confidence</span>
+          <div class="meter-bar">
+            <div id="volumeFill" class="meter-fill"></div>
+          </div>
+          <span id="dbValue">0%</span>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button id="toggleBtn" class="btn-primary">Start Listening</button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Live Frequency Spectrum (FFT)</h3>
+          <span id="freqValue" class="chip">0 Hz</span>
+        </div>
+        <canvas id="spectrumCanvas"></canvas>
+      </section>
+
+      <section class="panel">
+        <h3>Key Alert Groups (30+ Sounds Active)</h3>
+        <div class="legend-grid">
+          <div class="legend-item siren"><span>🚨</span><strong>Sirens & Fire Alarms</strong></div>
+          <div class="legend-item bell"><span>🔔</span><strong>Doorbell, Knock, Horn</strong></div>
+          <div class="legend-item whistle"><span>⚠️</span><strong>Whistle, Beep, Cry</strong></div>
+          <div class="legend-item impact"><span>💥</span><strong>Glass Break, Crash, Bark</strong></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Recent Detections</h3>
+        <ul id="historyList" class="history-list">
+          <li class="empty">No alerts detected yet.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>100% Privacy-Preserving • Audio processed locally on your device</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

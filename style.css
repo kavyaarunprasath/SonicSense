@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid #334155;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo { font-size: 2rem; }
+h1 { font-size: 1.35rem; letter-spacing: -0.3px; }
+.subtitle { font-size: 0.82rem; color: #94a3b8; }
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.status-badge.off { background: #334155; color: #cbd5e1; }
+.status-badge.on { background: #16a34a; color: #ffffff; }
+
+.alert-card {
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 20px;
+  border: 2px solid #334155;
+  background: #1e293b;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.alert-icon { font-size: 4.5rem; line-height: 1.1; margin-bottom: 10px; }
+.alert-card h2 { font-size: 1.6rem; margin-bottom: 6px; }
+.alert-card p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px; }
+
+.alert-card.siren { background: #7f1d1d; border-color: #ef4444; animation: pulse 0.8s infinite alternate; }
+.alert-card.bell { background: #1e3a8a; border-color: #3b82f6; }
+.alert-card.whistle { background: #78350f; border-color: #f59e0b; }
+.alert-card.impact { background: #581c87; border-color: #a855f7; }
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.02); }
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.meter-bar {
+  flex: 1;
+  height: 10px;
+  background: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  transition: width 0.08s linear;
+}
+
+.controls { display: flex; gap: 12px; margin-top: 16px; }
+
+button {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary { background: #2563eb; color: white; }
+.btn-primary.stop { background: #dc2626; }
+
+.panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.panel h3 { font-size: 1rem; color: #f1f5f9; }
+.chip { font-size: 0.8rem; background: #0f172a; padding: 4px 10px; border-radius: 999px; color: #38bdf8; }
+
+canvas {
+  width: 100%;
+  height: 140px;
+  background: #0f172a;
+  border-radius: 12px;
+  display: block;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f172a;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  border-left: 4px solid #64748b;
+}
+.legend-item span { font-size: 1.5rem; }
+.legend-item.siren { border-left-color: #ef4444; }
+.legend-item.bell { border-left-color: #3b82f6; }
+.legend-item.whistle { border-left-color: #f59e0b; }
+.legend-item.impact { border-left-color: #a855f7; }
+
+.history-list {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.history-list .empty { color: #94a3b8; justify-content: center; }
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+  padding: 8px 0 16px;
+}
